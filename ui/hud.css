@@ -1,0 +1,42 @@
+/* Paper Voice · built-in indicator. Move it with the two variables below, or turn it off (config.lua: hud = false)
+   and draw your own from the client event 'pvoice:client:state'. */
+:root {
+  --pv-right: 28px;
+  --pv-bottom: 28px;
+  --pv-bg: rgba(14, 15, 19, .86);
+  --pv-line: rgba(255, 255, 255, .14);
+  --pv-text: #f2f1ec;
+  --pv-dim: rgba(242, 241, 236, .5);
+  --pv-talk: #9be37a;      /* you are heard */
+  --pv-radio: #ffb84d;     /* you transmit */
+  --pv-receive: #7fb8ff;   /* somebody transmits */
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: transparent; overflow: hidden; }
+body { font: 600 13px/1.2 system-ui, 'Segoe UI', Roboto, sans-serif; color: var(--pv-text); user-select: none; }
+.hidden { display: none !important; }
+
+.voice {
+  position: fixed; right: var(--pv-right); bottom: var(--pv-bottom);
+  display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 12px;
+  background: var(--pv-bg); border: 1px solid var(--pv-line); border-radius: 4px;
+}
+.bars { display: flex; align-items: flex-end; gap: 3px; height: 14px; }
+.bars i { width: 4px; background: var(--pv-dim); opacity: .35; }
+.bars i:nth-child(1) { height: 6px; }
+.bars i:nth-child(2) { height: 10px; }
+.bars i:nth-child(3) { height: 14px; }
+.bars i.on { opacity: 1; background: var(--pv-text); }
+.voice.talking .bars i.on { background: var(--pv-talk); }
+.label { min-width: 54px; }
+.radio { padding: 3px 7px; border: 1px solid var(--pv-line); border-radius: 3px; color: var(--pv-dim); font-variant-numeric: tabular-nums; }
+.voice.tx .radio { color: #17130a; background: var(--pv-radio); border-color: var(--pv-radio); }
+.voice.rx .radio { color: var(--pv-receive); border-color: var(--pv-receive); }
+.voice.muted .label { color: var(--pv-dim); text-decoration: line-through; }
+.voice.muted .bars i.on { background: var(--pv-dim); opacity: .35; }
+
+#toasts { position: fixed; right: var(--pv-right); bottom: calc(var(--pv-bottom) + 44px); display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.toast { max-width: 320px; padding: 9px 12px; background: var(--pv-bg); border: 1px solid var(--pv-line); border-left: 3px solid var(--pv-receive);
+  border-radius: 4px; font-weight: 500; line-height: 1.35; }
+.toast.error { border-left-color: #ff7a6b; }
